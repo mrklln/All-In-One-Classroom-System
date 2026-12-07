@@ -9,6 +9,11 @@
   --c-text: #000000;
   --c-muted: #4b5563;
   --c-btn: #14532d;
+  --c-btn-depth: #0a3a1e;
+  --c-mid-depth: #1e5a2b;
+  --c-card-depth: #a7d998;
+  --c-icon-depth: #3d7a43;
+  --c-white-depth: #cfd6d1;
 }
 
 .dark {
@@ -19,6 +24,10 @@
   --c-bg: #0f1a13;
   --c-text: #e6f2ea;
   --c-muted: #a7b8ad;
+  --c-btn-depth: #072a16;
+  --c-card-depth: #0c1510;
+  --c-icon-depth: #2c6637;
+  --c-white-depth: #0b130e;
 }
 
 .app-surface { background: var(--c-bg); color: var(--c-text); }
@@ -44,4 +53,65 @@ textarea:focus-visible,
 [role="tab"]:focus-visible {
   outline: 3px solid var(--c-mid);
   outline-offset: 2px;
+}
+
+.btn-3d {
+  --depth: transparent;
+  box-shadow: 0 4px 0 0 var(--depth);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 var(--depth);
+  filter: brightness(1.06);
+}
+
+.btn-3d:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--depth);
+  filter: brightness(0.97);
+}
+
+.btn-3d:disabled {
+  transform: none;
+  box-shadow: none;
+  filter: none;
+}
+
+.btn-3d-dark {
+  background: var(--c-btn);
+  --depth: var(--c-btn-depth);
+}
+
+.btn-3d-mid {
+  background: var(--c-mid);
+  --depth: var(--c-mid-depth);
+}
+
+.btn-3d-card {
+  background: var(--c-card);
+  --depth: var(--c-card-depth);
+}
+
+.btn-3d-white {
+  background: #fff;
+  --depth: var(--c-white-depth);
+}
+
+.dark .btn-3d-white {
+  background: #16241b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d {
+    transition: none;
+  }
+
+  .btn-3d:hover,
+  .btn-3d:active {
+    transform: none;
+    box-shadow: 0 4px 0 0 var(--depth);
+    filter: none;
+  }
 }

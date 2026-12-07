@@ -4,7 +4,7 @@ import StatusPill from '../components/StatusPill'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { C } from '../theme'
 
-export default function ActivityDetail({ subject, activity: a, submission, go, onRemove }) {
+export default function ActivityDetail({ subject, activity: a, submission, grade, go, onRemove }) {
   const [confirming, setConfirming] = useState(false)
   return (
     <div className="p-4 space-y-4">
@@ -40,12 +40,18 @@ export default function ActivityDetail({ subject, activity: a, submission, go, o
           <h3 className="font-extrabold" style={{ color: C.dark }}>Your submission</h3>
           <p className="mt-1">File: {submission.fileName}</p>
           <p className="text-gray-500">Submitted {submission.time}</p>
-          <button onClick={() => setConfirming(true)} className="mt-3 w-full rounded-xl py-2.5 font-bold" style={{ background: C.card, color: C.dark }}>
+          {grade && (
+            <div className="mt-2 rounded-xl p-2" style={{ background: 'var(--c-card)' }}>
+              <p className="font-bold" style={{ color: C.dark }}>Grade: {grade.score}/{a.points}</p>
+              {grade.feedback && <p className="text-gray-600">“{grade.feedback}”</p>}
+            </div>
+          )}
+          <button onClick={() => setConfirming(true)} className="btn-3d btn-3d-card mt-3 w-full rounded-xl py-2.5 font-bold" style={{ color: C.dark }}>
             Remove submission
           </button>
         </section>
       ) : (
-        <button onClick={() => go('submit')} className="w-full rounded-xl py-3 font-bold text-white active:scale-[0.99] transition-transform" style={{ background: C.mid }}>
+        <button onClick={() => go('submit')} className="btn-3d btn-3d-mid w-full rounded-xl py-3 font-bold text-white">
           Submit Work
         </button>
       )}

@@ -32,8 +32,7 @@ export default function Subject({ subject, tab, setTab, go, toast }) {
         <div className="mt-4 space-y-3">
           <Card icon="user" title={subject.professor.name} sub={subject.professor.role} onClick={() => toast('Professor profile opened')} />
           <button onClick={() => toast('Starting video call')}
-            className="w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold text-white active:scale-[0.99] transition-transform"
-            style={{ background: C.mid }}>
+            className="btn-3d btn-3d-mid w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold text-white">
             <Icon name="video" className="w-6 h-6" />
             <span>Video Call</span>
           </button>

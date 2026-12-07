@@ -17,8 +17,8 @@ export default function Confirmation({ activity: a, submission: s, go }) {
       </dl>
 
       <div className="mt-5 w-full space-y-2">
-        <button onClick={() => go('tasks')} className="w-full rounded-xl py-3 font-bold text-white" style={{ background: C.mid }}>Back to Activities</button>
-        <button onClick={() => go('detail')} className="w-full rounded-xl py-3 font-bold" style={{ background: C.card, color: C.dark }}>View Submission</button>
+        <button onClick={() => go('tasks')} className="btn-3d btn-3d-mid w-full rounded-xl py-3 font-bold text-white">Back to Activities</button>
+        <button onClick={() => go('detail')} className="btn-3d btn-3d-card w-full rounded-xl py-3 font-bold" style={{ color: C.dark }}>View Submission</button>
       </div>
     </div>
   )

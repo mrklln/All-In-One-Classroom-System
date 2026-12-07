@@ -8,6 +8,7 @@ export const SUBJECTS = [
     code: 'ITEC 85',
     name: 'Information Assurance and Security 1',
     icon: 'laptop',
+    professorId: 'P-1001',
     professor: { name: 'Prof. Maria Santos', role: 'Professor' },
     chat: [
       { from: 'prof', text: 'Good morning everyone! Activity 2 is due on Sep. 14.', time: '8:00 AM' },
@@ -22,6 +23,7 @@ export const SUBJECTS = [
     code: 'ITEC 80',
     name: 'Human Computer Interaction',
     icon: 'monitor',
+    professorId: 'P-1002',
     professor: { name: 'Prof. Juan Reyes', role: 'Professor' },
     chat: [
       { from: 'prof', text: 'Reminder: usability test reports are due this week.', time: '9:00 AM' },
@@ -36,6 +38,7 @@ export const SUBJECTS = [
     code: 'ITEC 90',
     name: 'Network Fundamentals',
     icon: 'network',
+    professorId: 'P-1003',
     professor: { name: 'Prof. Ana Cruz', role: 'Professor' },
     chat: [
       { from: 'prof', text: 'Lab moved to Room 204 starting tomorrow.', time: '7:30 AM' },
@@ -52,6 +55,64 @@ export const USER = {
   name: 'Juan Dela Cruz',
   id: '202612345',
   email: 'juan.delacruz@cvsu.edu.ph',
+}
+
+export const ACCOUNTS = [
+  {
+    role: 'student',
+    id: '202612345',
+    email: 'juan.delacruz@cvsu.edu.ph',
+    password: 'student123',
+    name: 'Juan Dela Cruz',
+    first: 'Juan',
+  },
+  {
+    role: 'professor',
+    id: 'P-1001',
+    email: 'professor@cvsu.edu.ph',
+    password: 'professor123',
+    name: 'Prof. Maria Santos',
+    first: 'Maria',
+  },
+  {
+    role: 'professor',
+    id: 'P-1002',
+    email: 'juan.reyes@cvsu.edu.ph',
+    password: 'professor123',
+    name: 'Prof. Juan Reyes',
+    first: 'Juan',
+  },
+  {
+    role: 'professor',
+    id: 'P-1003',
+    email: 'ana.cruz@cvsu.edu.ph',
+    password: 'professor123',
+    name: 'Prof. Ana Cruz',
+    first: 'Ana',
+  },
+]
+
+export const STUDENTS = [
+  { id: '202600001', name: 'Ana Reyes' },
+  { id: '202600002', name: 'Mark Lim' },
+  { id: '202600003', name: 'Bea Santos' },
+]
+
+// Sample work from classmates so the professor has submissions to review.
+export const SAMPLE_SUBMISSIONS = {
+  1: [
+    { studentId: '202600001', fileName: 'activity1_quiz_reyes.pdf', size: '842 KB', time: 'Sep. 12, 9:10 AM', note: '', ref: 'SUB-10001' },
+    { studentId: '202600002', fileName: 'activity1_quiz_lim.docx', size: '1.1 MB', time: 'Sep. 12, 10:02 AM', note: 'Submitted late.', ref: 'SUB-10002' },
+  ],
+  2: [
+    { studentId: '202600003', fileName: 'breach_reflection_santos.pdf', size: '1.4 MB', time: 'Sep. 13, 8:45 PM', note: '', ref: 'SUB-10003' },
+  ],
+  11: [
+    { studentId: '202600001', fileName: 'wireframe_analysis_reyes.pdf', size: '2.0 MB', time: 'Sep. 15, 6:12 PM', note: '', ref: 'SUB-10004' },
+  ],
+  21: [
+    { studentId: '202600002', fileName: 'subnetting_lim.pdf', size: '615 KB', time: 'Sep. 14, 11:20 PM', note: '', ref: 'SUB-10005' },
+  ],
 }
 
 export const ACTIVITIES = [
@@ -99,15 +160,39 @@ export const TABS = [
   { id: 'profile', label: 'Profile', icon: 'user' },
 ]
 
-export const TAB_OF = { home: 'home', subjects: 'subjects', subject: 'subjects', tasks: 'subjects', activities: 'subjects', detail: 'subjects', submit: 'subjects', done: 'subjects', chats: 'chat', chat: 'chat', profile: 'profile', settings: 'profile' }
+export const PROFESSOR_TABS = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'subjects', label: 'Classes', icon: 'book' },
+  { id: 'chats', label: 'Chats', icon: 'chat' },
+  { id: 'profile', label: 'Profile', icon: 'user' },
+]
+
+export const TABS_BY_ROLE = { student: TABS, professor: PROFESSOR_TABS }
+
+export const TAB_OF = { home: 'home', subjects: 'subjects', subject: 'subjects', tasks: 'subjects', activities: 'subjects', detail: 'subjects', submit: 'subjects', done: 'subjects', chats: 'chats', chat: 'chats', profile: 'profile', settings: 'profile' }
+
+export const PROFESSOR_TAB_OF = { home: 'home', subjects: 'subjects', 'prof-class': 'subjects', 'prof-activity': 'subjects', 'prof-create': 'subjects', 'prof-announce': 'subjects', chats: 'chats', chat: 'chats', profile: 'profile', settings: 'profile' }
+
+export const TAB_OF_BY_ROLE = { student: TAB_OF, professor: PROFESSOR_TAB_OF }
 
 export const TITLES = { home: 'Home', subjects: 'My Subjects', tasks: 'Activities', activities: 'Activities', detail: 'Activity Details', submit: 'Submit Work', done: 'Submission', chat: 'Group Chat', profile: 'Profile', settings: 'Settings' }
+
+export const PROFESSOR_TITLES = { home: 'Professor Home', subjects: 'My Classes', 'prof-class': 'Class', 'prof-activity': 'Submissions', 'prof-create': 'New Activity', 'prof-announce': 'New Announcement', chat: 'Group Chat', profile: 'Profile', settings: 'Settings' }
+
+export const TITLES_BY_ROLE = { student: TITLES, professor: PROFESSOR_TITLES }
+
+function resolveProfessorId(s) {
+  if (s.professorId) return s.professorId
+  const match = ACCOUNTS.find((a) => a.role === 'professor' && a.name === s.professor?.name)
+  return match?.id || ACCOUNTS.find((a) => a.role === 'professor')?.id || null
+}
 
 export function normalizeSubject(s) {
   return {
     ...s,
+    professorId: resolveProfessorId(s),
     professor: s.professor || DEFAULT_PROFESSOR,
-    chat: Array.isArray(s.chat) && s.chat.length ? s.chat : DEFAULT_CHAT,
+    chat: Array.isArray(s.chat) && s.chat.length ? s.chat : [...DEFAULT_CHAT],
     announcements: Array.isArray(s.announcements) ? s.announcements : [],
   }
 }
@@ -123,6 +208,19 @@ export function loadSubjects() {
     // fall back to the sample subjects
   }
   return SUBJECTS.map(normalizeSubject)
+}
+
+export function loadActivities() {
+  try {
+    const saved = localStorage.getItem('activities')
+    if (saved) {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed) && parsed.length) return parsed
+    }
+  } catch {
+    // fall back to the sample activities
+  }
+  return ACTIVITIES
 }
 
 export function loadProfile() {

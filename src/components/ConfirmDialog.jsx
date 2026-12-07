@@ -17,8 +17,8 @@ export default function ConfirmDialog({ title, body, confirmLabel, onConfirm, on
         <h2 id="confirm-title" className="text-lg font-extrabold" style={{ color: C.dark }}>{title}</h2>
         <p className="mt-2 text-sm text-gray-600">{body}</p>
         <div className="mt-5 flex gap-3">
-          <button onClick={onCancel} className="flex-1 rounded-xl py-3 font-bold" style={{ background: C.card, color: C.dark }}>Cancel</button>
-          <button onClick={onConfirm} className="flex-1 rounded-xl py-3 font-bold text-white" style={{ background: C.mid }}>{confirmLabel}</button>
+          <button onClick={onCancel} className="btn-3d btn-3d-card flex-1 rounded-xl py-3 font-bold" style={{ color: C.dark }}>Cancel</button>
+          <button onClick={onConfirm} className="btn-3d btn-3d-mid flex-1 rounded-xl py-3 font-bold text-white">{confirmLabel}</button>
         </div>
       </div>
     </div>

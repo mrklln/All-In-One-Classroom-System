@@ -1,9 +1,7 @@
 import Icon from './Icon'
 import { C } from '../theme'
-import { loadSubjects } from '../data'
 
-export default function ChatList({ openChat }) {
-  const subjects = loadSubjects()
+export default function ChatList({ openChat, subjects }) {
   return (
     <div className="p-4">
       <div className="mt-1 space-y-3">
@@ -11,8 +9,7 @@ export default function ChatList({ openChat }) {
           const last = s.chat[s.chat.length - 1]
           return (
             <button key={s.code} onClick={() => openChat(s)}
-              className="w-full flex items-center gap-3 rounded-xl p-3 text-left active:scale-[0.99] transition-transform"
-              style={{ background: C.card }}>
+              className="btn-3d btn-3d-card w-full flex items-center gap-3 rounded-xl p-3 text-left">
               <span className="grid place-items-center w-12 h-12 rounded-xl shrink-0 text-black" style={{ background: C.icon }}>
                 <Icon name={s.icon} className="w-7 h-7 text-black" />
               </span>

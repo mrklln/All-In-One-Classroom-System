@@ -41,7 +41,7 @@ export default function Settings({ settings, setSettings, toast }) {
 
       <h2 className="text-xl font-extrabold pt-2" style={{ color: C.dark }}>Account</h2>
       <button onClick={() => toast('Password change is not available in this prototype')}
-        className="w-full flex items-center gap-3 rounded-xl p-3 text-left active:scale-[0.99] transition-transform" style={{ background: C.card }}>
+        className="btn-3d btn-3d-card w-full flex items-center gap-3 rounded-xl p-3 text-left">
         <span style={{ color: C.dark }}><Icon name="lock" className="w-6 h-6" /></span>
         <span className="flex-1 font-bold" style={{ color: C.dark }}>Change password</span>
         <Icon name="chev" className="w-5 h-5 text-gray-500" />

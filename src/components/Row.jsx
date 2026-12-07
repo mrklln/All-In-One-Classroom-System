@@ -5,8 +5,7 @@ import StatusPill from './StatusPill'
 export default function Row({ icon, title, sub, onClick, right, status }) {
   return (
     <button onClick={onClick}
-      className="w-full flex items-center gap-3 rounded-2xl p-3 text-left active:scale-[0.99] transition-transform"
-      style={{ background: C.card }}>
+      className="btn-3d btn-3d-card w-full flex items-center gap-3 rounded-2xl p-3 text-left">
       <span className="grid place-items-center w-14 h-14 rounded-xl text-black shrink-0" style={{ background: C.icon }}>
         <Icon name={icon} className="w-8 h-8" />
       </span>

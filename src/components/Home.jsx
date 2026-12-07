@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import { C } from '../theme'
-import { loadSubjects, loadProfile } from '../data'
+import { loadProfile } from '../data'
 
-export default function Home({ go, openSubject }) {
+export default function Home({ go, openSubject, subjects }) {
   const profile = loadProfile()
-  const subjects = loadSubjects()
   const rowRef = useRef(null)
   const [active, setActive] = useState(0)
 
@@ -41,7 +40,7 @@ export default function Home({ go, openSubject }) {
             <div key={s.code} className="snap-start shrink-0 w-[85%] rounded-2xl p-4" style={{ background: C.card }}>
               <h3 className="font-extrabold text-lg" style={{ color: C.dark }}>{s.code}</h3>
               <p className="font-semibold">{s.name}</p>
-              <button onClick={() => openSubject(s)} className="mt-4 rounded-lg bg-white px-4 py-1.5 text-sm font-bold active:scale-95 transition-transform">
+              <button onClick={() => openSubject(s)} className="btn-3d btn-3d-white mt-4 rounded-lg px-4 py-1.5 text-sm font-bold">
                 Open
               </button>
             </div>
@@ -60,7 +59,7 @@ export default function Home({ go, openSubject }) {
       <h3 className="text-xl font-extrabold" style={{ color: C.dark }}>Quick Access</h3>
       <div className="grid grid-cols-2 gap-3">
         {quick.map((q) => (
-          <button key={q.label} onClick={() => go(q.to)} className="rounded-xl p-3 text-left active:scale-95 transition-transform" style={{ background: C.card }}>
+          <button key={q.label} onClick={() => go(q.to)} className="btn-3d btn-3d-card rounded-xl p-3 text-left">
             <span style={{ color: C.dark }}><Icon name={q.icon} className="w-7 h-7" /></span>
             <span className="block mt-1 font-extrabold" style={{ color: C.dark }}>{q.label}</span>
             <span className="block text-xs font-semibold">{q.sub}</span>

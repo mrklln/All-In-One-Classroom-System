@@ -52,7 +52,7 @@ export default function SubmitWork({ activity: a, go, onSubmit }) {
           </div>
         ) : (
           <button onClick={() => input.current.click()}
-            className="mt-1 w-full rounded-2xl border-2 border-dashed py-6 font-bold" style={{ borderColor: C.mid, color: C.dark }}>
+            className="mt-1 w-full rounded-2xl border-2 border-dashed py-6 font-bold transition-colors hover:bg-green-50 dark:hover:bg-white/5" style={{ borderColor: C.mid, color: C.dark }}>
             Choose a file
             <span className="block text-xs font-semibold text-gray-500">PDF, DOC, DOCX or ZIP, up to {MAX_MB} MB</span>
           </button>
@@ -70,11 +70,11 @@ export default function SubmitWork({ activity: a, go, onSubmit }) {
 
       <div className="space-y-2">
         <button disabled={!file} onClick={() => setConfirming(true)}
-          className="w-full rounded-xl py-3 font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed" style={{ background: C.mid }}>
+          className="btn-3d btn-3d-mid w-full rounded-xl py-3 font-bold text-white disabled:opacity-40 disabled:cursor-not-allowed">
           Submit
         </button>
         {!file && <p className="text-center text-xs text-gray-500">Choose a file to turn on Submit.</p>}
-        <button onClick={() => go('detail')} className="w-full rounded-xl py-3 font-bold" style={{ background: C.card, color: C.dark }}>Cancel</button>
+        <button onClick={() => go('detail')} className="btn-3d btn-3d-card w-full rounded-xl py-3 font-bold" style={{ color: C.dark }}>Cancel</button>
       </div>
 
       {confirming && (

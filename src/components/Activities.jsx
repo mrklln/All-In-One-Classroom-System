@@ -2,11 +2,10 @@ import { useState } from 'react'
 import Row from '../components/Row'
 import Chips from '../components/Chips'
 import { C } from '../theme'
-import { ACTIVITIES } from '../data'
 
-export default function Activities({ subject, openActivity, submissions }) {
+export default function Activities({ subject, activities = [], openActivity, submissions }) {
   const [filter, setFilter] = useState('All')
-  const list = ACTIVITIES.filter((a) => a.subject === subject.code && (filter === 'All' || a.type === filter))
+  const list = activities.filter((a) => a.subject === subject.code && (filter === 'All' || a.type === filter))
   return (
     <div className="p-4">
       <h2 className="text-2xl font-extrabold" style={{ color: C.dark }}>{subject.code}</h2>

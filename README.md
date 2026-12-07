@@ -11,6 +11,21 @@ Made for **ITEC 80 (Human Computer Interaction)** at Cavite State University, Ta
 
 ---
 
+## Demo Accounts
+
+Demo accounts are shown in a reference panel beside the login screen (outside the app frame). Click an account there to fill the form, or type the credentials manually.
+
+| Role | Name | ID | Email | Password | Classes |
+|---|---|---|---|---|---|
+| Student | Juan Dela Cruz | `202612345` | `juan.delacruz@cvsu.edu.ph` | `student123` | All subjects |
+| Professor | Prof. Maria Santos | `P-1001` | `professor@cvsu.edu.ph` | `professor123` | ITEC 85 — Information Assurance and Security 1 |
+| Professor | Prof. Juan Reyes | `P-1002` | `juan.reyes@cvsu.edu.ph` | `professor123` | ITEC 80 — Human Computer Interaction |
+| Professor | Prof. Ana Cruz | `P-1003` | `ana.cruz@cvsu.edu.ph` | `professor123` | ITEC 90 — Network Fundamentals |
+
+Each professor only sees and manages their assigned class (activities, announcements, group chat and grading). The student sees every subject with its assigned professor. Subjects added through the student's **Add subject** form are assigned to the first professor (`P-1001`) by default.
+
+---
+
 ## Screenshots
 
 | Login | Home | My Subjects |
@@ -25,18 +40,22 @@ Made for **ITEC 80 (Human Computer Interaction)** at Cavite State University, Ta
 
 ## Features
 
-- **Login** screen with the app branding
+- **Login** screen with Student and Professor demo accounts
 - **Home** with a welcome card, a swipeable row of subject cards with page dots, and Quick Access shortcuts
+- **Professor dashboard** with class stats, Quick Access shortcuts, recent submissions, and per-class management
 - **My Subjects** list with each subject's status, plus an **Add subject** form
 - **Subject** page with Overview, Announcements and Activities tabs, the professor's card, announcements, and a Video Call button
+- **Professor class page** with Overview, Announcements and Activities tabs, plus create activity and post announcement forms
+- **Grading** where professors review submissions and record a score and feedback, which the student sees on their activity
 - **Activities** list per subject with filter chips (All, Quizzes, Assignments, Projects) and a submission status on each item
 - **Activity details** with description, steps and due date
 - **Submit Work** with a file picker, an optional note to the professor, and a confirmation dialog before submitting
 - **Submission successful** screen with the file name, time and a reference number, plus the option to view or remove a submission
-- **Chats** list with one group chat per subject, with sent and received message bubbles and a working message box
+- **Chats** list with one group chat per subject (scoped to their own class for professors), with sent and received message bubbles and a working message box
 - **Profile** with editable name and email
 - **Settings** with notification, reminder and sound toggles and a **dark theme**
-- **Persistence:** settings, the current screen, submissions and profile edits are kept in `localStorage`
+- **Persistence:** role, account, subjects, activities, grades, settings, the current screen, submissions and profile edits are kept in `localStorage`
+- **Per-subject professors:** each professor only sees and manages the class assigned to them, while the student sees all subjects
 - **Accessibility:** 44 px tap targets, visible keyboard focus rings, labeled icon buttons, and dialogs that close with Escape
 - **Responsive layout:** full screen on phones, shown inside a phone frame on larger screens
 
@@ -146,11 +165,12 @@ Highfidelity/
 
 ### How it works
 
-- `App.jsx` keeps the current screen, selected subject, selected activity, submissions and settings in React state, and `go('screen')` switches between screens.
-- State is persisted to `localStorage` (screen, subject, activity, submissions, settings and profile) so the prototype resumes where you left off after a reload.
+- `App.jsx` keeps the role, account, current screen, selected subject, selected activity, submissions, grades and settings in React state, and `go('screen')` switches between screens.
+- Professors are scoped with `mySubjects` and `myActivities` (filtered by `account.id`); the student path uses all subjects and activities.
+- State is persisted to `localStorage` (role, account, subjects, activities, grades, screen, subject, activity, submissions, settings and profile) so the prototype resumes where you left off after a reload.
 - Back arrows are defined in one place, the `BACK_TO` map in `App.jsx`.
 - Colors come from CSS variables in `index.css`, and the dark theme swaps them with a `dark` class.
-- Activities and announcements are tagged by subject code, so each subject shows its own content.
+- Activities and announcements are tagged by subject code, so each subject shows its own content, and each subject carries a `professorId`.
 - To change subjects, professors, activities or chat messages, edit `src/data/index.js`.
 
 ---

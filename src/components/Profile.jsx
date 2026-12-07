@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Icon from './Icon'
-import { C } from '../theme'
 import { USER, loadProfile } from '../data'
 
 export default function Profile({ go, logout, toast }) {
@@ -43,15 +42,13 @@ export default function Profile({ go, logout, toast }) {
       )}
       <div className="w-full mt-5 space-y-3">
         <button onClick={editing ? save : () => setEditing(true)}
-          className="w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold text-white" style={{ background: C.mid }}>
+          className="btn-3d btn-3d-mid w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold text-white">
           <Icon name={editing ? 'check' : 'edit'} className="w-5 h-5" />{editing ? 'Save Changes' : 'Edit Profile'}
         </button>
-        <button onClick={() => go('settings')} className="w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold"
-          style={{ background: C.card }}>
+        <button onClick={() => go('settings')} className="btn-3d btn-3d-card w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold">
           <Icon name="settings" className="w-5 h-5" />Settings
         </button>
-        <button onClick={logout} className="w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold"
-          style={{ background: C.card }}>
+        <button onClick={logout} className="btn-3d btn-3d-card w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold">
           <Icon name="logout" className="w-5 h-5" />Logout
         </button>
       </div>
