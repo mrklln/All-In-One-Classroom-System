@@ -11,7 +11,8 @@ export default function Chips({ filter, setFilter }) {
           <button
             key={opt}
             onClick={() => setFilter(opt)}
-            className="px-4 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap"
+            aria-pressed={active}
+            className="inline-flex items-center justify-center px-4 min-h-11 rounded-full text-sm font-semibold whitespace-nowrap"
             style={{
               background: active ? C.mid : C.card,
               color: active ? '#fff' : C.dark,

@@ -22,7 +22,7 @@ export default function Subject({ subject, tab, setTab, go, toast }) {
         {tabs.map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => pick(t)}
             className="pb-1 text-sm font-bold border-b-[3px] transition-colors"
-            style={{ color: tab === t ? C.dark : '#555', borderColor: tab === t ? C.dark : 'transparent' }}>
+            style={{ color: tab === t ? C.dark : 'var(--c-muted)', borderColor: tab === t ? C.dark : 'transparent' }}>
             {t}
           </button>
         ))}
@@ -30,16 +30,17 @@ export default function Subject({ subject, tab, setTab, go, toast }) {
 
       {tab === 'Overview' && (
         <div className="mt-4 space-y-3">
-           <Card icon="user" title={subject.professor.name} sub={subject.professor.role} onClick={() => toast('Professor profile opened')} />
+          <Card icon="user" title={subject.professor.name} sub={subject.professor.role} onClick={() => toast('Professor profile opened')} />
           <button onClick={() => toast('Starting video call')}
             className="w-full flex items-center justify-center gap-3 rounded-xl py-3 font-bold text-white active:scale-[0.99] transition-transform"
             style={{ background: C.mid }}>
             <Icon name="video" className="w-6 h-6" />
+            <span>Video Call</span>
           </button>
-          <AnnouncementList />
+          <AnnouncementList items={subject.announcements} limit={2} />
         </div>
       )}
-      {tab === 'Announcements' && <div className="mt-4"><AnnouncementList all /></div>}
+      {tab === 'Announcements' && <div className="mt-4"><AnnouncementList items={subject.announcements} /></div>}
     </div>
   )
 }

@@ -4,4 +4,6 @@ export const C = {
   mid: 'var(--c-mid)',
   card: 'var(--c-card)',
   icon: 'var(--c-icon)',
+  btn: 'var(--c-btn)',
+  muted: 'var(--c-muted)',
 }

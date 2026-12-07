@@ -48,7 +48,7 @@ export default function SubmitWork({ activity: a, go, onSubmit }) {
               <span className="block font-bold truncate">{file.name}</span>
               <span className="block text-xs text-gray-600">{size(file.size)}</span>
             </span>
-            <button onClick={() => setFile(null)} aria-label="Remove file" className="p-1"><Icon name="x" /></button>
+            <button onClick={() => setFile(null)} aria-label="Remove file" className="grid place-items-center w-11 h-11 shrink-0"><Icon name="x" /></button>
           </div>
         ) : (
           <button onClick={() => input.current.click()}
@@ -63,7 +63,7 @@ export default function SubmitWork({ activity: a, go, onSubmit }) {
       <label className="block">
         <span className="font-bold">Note to professor (optional)</span>
         <textarea value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} rows={3}
-          placeholder="Add a message about your work"
+          placeholder="Add a message about your work" aria-label="Note to professor"
           className="mt-1 w-full rounded-2xl bg-gray-100 p-3 text-sm outline-none" />
         <span className="block text-right text-xs text-gray-500">{note.length}/200</span>
       </label>

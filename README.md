@@ -7,7 +7,7 @@ Made for **ITEC 80 (Human Computer Interaction)** at Cavite State University, Ta
 **Author:** Mark Allen C. Salomon, BSIT
 **Live demo:** _add your Vercel / GitHub Pages link here_
 
-> This is a front-end prototype. All data (subjects, professors, activities, chats) is sample data stored in `src/data/index.js`, and login and submissions are simulated.
+> This is a front-end prototype. All data (subjects, professors, activities, chats) is sample data stored in `src/data/index.js`, and login and submissions are simulated. Changes you make in the prototype (added subjects, submissions, profile edits and settings) are saved to `localStorage` so they survive a page reload.
 
 ---
 
@@ -26,16 +26,18 @@ Made for **ITEC 80 (Human Computer Interaction)** at Cavite State University, Ta
 ## Features
 
 - **Login** screen with the app branding
-- **Home** with a welcome card, a swipeable row of subject cards, and Quick Access shortcuts
-- **My Subjects** list with each subject's status
-- **Subject** page with Overview, Announcements and Activities tabs, the professor's card, and a Video Call button
-- **Activities** list with filter chips (All, Quizzes, Assignments, Projects) and a submission status on each item
+- **Home** with a welcome card, a swipeable row of subject cards with page dots, and Quick Access shortcuts
+- **My Subjects** list with each subject's status, plus an **Add subject** form
+- **Subject** page with Overview, Announcements and Activities tabs, the professor's card, announcements, and a Video Call button
+- **Activities** list per subject with filter chips (All, Quizzes, Assignments, Projects) and a submission status on each item
 - **Activity details** with description, steps and due date
 - **Submit Work** with a file picker, an optional note to the professor, and a confirmation dialog before submitting
 - **Submission successful** screen with the file name, time and a reference number, plus the option to view or remove a submission
-- **Chats** list with one group chat per subject, and a working message box
+- **Chats** list with one group chat per subject, with sent and received message bubbles and a working message box
 - **Profile** with editable name and email
 - **Settings** with notification, reminder and sound toggles and a **dark theme**
+- **Persistence:** settings, the current screen, submissions and profile edits are kept in `localStorage`
+- **Accessibility:** 44 px tap targets, visible keyboard focus rings, labeled icon buttons, and dialogs that close with Escape
 - **Responsive layout:** full screen on phones, shown inside a phone frame on larger screens
 
 ---
@@ -74,8 +76,13 @@ I tested the prototype by going through the whole user flow and found these issu
 | 1 | The Activities screen showed a menu button instead of a back arrow, so users could not return to their subject. | User control and freedom | Fixed: back arrow added that returns to the selected subject. |
 | 2 | Chats in the bottom navigation opened one subject's conversation only. | Flexibility and efficiency of use | Fixed: a Chats list with one conversation per subject. |
 | 3 | The Settings and Edit Profile buttons showed a message but opened nothing. | Visibility of system status | Fixed: built a working Settings screen and editable profile. |
-| 4 | Small tap targets on the filter chips and bottom navigation labels. | Fitts's law, accessibility | Planned improvement: make tap targets at least 44 px tall. |
-| 5 | Every subject shows the same list of activities. | Match between system and the real world | Planned improvement: give each subject its own activity list. |
+| 4 | Small tap targets on the filter chips and bottom navigation labels. | Fitts's law, accessibility | Fixed: header buttons, chips and nav items are now at least 44 px tall. |
+| 5 | Every subject shows the same list of activities, and the subject name was hard-coded. | Match between system and the real world | Fixed: activities and announcements are now scoped to each subject and screens show the selected subject. |
+| 6 | The Announcements tab was always empty. | Visibility of system status | Fixed: announcements render in the Overview and Announcements tabs. |
+| 7 | Reloading the page on the Submission screen crashed, and added subjects crashed when opened. | Error prevention | Fixed: state is persisted and guarded, and new subjects get a default professor and chat. |
+| 8 | Dark theme had low-contrast and invisible text in the bottom navigation and some fields. | Consistency and standards, accessibility | Fixed: added matching dark-mode colors for all surfaces and text. |
+| 9 | Chat messages from the user looked the same as incoming messages. | Recognition rather than recall | Fixed: sent messages are right-aligned green bubbles, received ones stay on the left. |
+| 10 | Profile edits and settings were lost after leaving the screen. | Visibility of system status | Fixed: profile, settings, submissions and the current screen are saved to `localStorage`. |
 
 ---
 
@@ -140,8 +147,10 @@ Highfidelity/
 ### How it works
 
 - `App.jsx` keeps the current screen, selected subject, selected activity, submissions and settings in React state, and `go('screen')` switches between screens.
+- State is persisted to `localStorage` (screen, subject, activity, submissions, settings and profile) so the prototype resumes where you left off after a reload.
 - Back arrows are defined in one place, the `BACK_TO` map in `App.jsx`.
 - Colors come from CSS variables in `index.css`, and the dark theme swaps them with a `dark` class.
+- Activities and announcements are tagged by subject code, so each subject shows its own content.
 - To change subjects, professors, activities or chat messages, edit `src/data/index.js`.
 
 ---

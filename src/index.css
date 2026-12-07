@@ -1,12 +1,14 @@
-  @import "tailwindcss";
+@import "tailwindcss";
 
-  :root {
+:root {
   --c-dark: #14532d;
   --c-mid: #2f7d3e;
   --c-card: #d3f8c3;
   --c-icon: #58a05f;
   --c-bg: #ffffff;
   --c-text: #000000;
+  --c-muted: #4b5563;
+  --c-btn: #14532d;
 }
 
 .dark {
@@ -16,13 +18,30 @@
   --c-icon: #3f8f4f;
   --c-bg: #0f1a13;
   --c-text: #e6f2ea;
+  --c-muted: #a7b8ad;
 }
 
 .app-surface { background: var(--c-bg); color: var(--c-text); }
 
 .dark .bg-white { background-color: #16241b; }
+.dark .bg-gray-100,
 .dark .bg-gray-200 { background-color: #24352a; }
+.dark .text-gray-400,
 .dark .text-gray-500,
-.dark .text-gray-600 { color: #a7b8ad; }
-.dark .border-gray-200 { border-color: #2c3e32; }
+.dark .text-gray-600,
+.dark .text-gray-700 { color: #a7b8ad; }
+.dark .border-gray-200,
+.dark .border-gray-300 { border-color: #2c3e32; }
 .dark .border-black { border-color: #4b5f52; }
+.dark .text-red-700 { color: #fca5a5; }
+.dark .text-indigo-900 { color: #c7d2fe; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="switch"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 3px solid var(--c-mid);
+  outline-offset: 2px;
+}

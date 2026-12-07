@@ -1,13 +1,27 @@
 import { useState } from 'react'
 import Icon from './Icon'
 import { C } from '../theme'
-import { USER } from '../data/index'
+import { USER, loadProfile } from '../data'
 
 export default function Profile({ go, logout, toast }) {
+  const initial = loadProfile()
   const [editing, setEditing] = useState(false)
-  const [name, setName] = useState(USER.name)
-  const [email, setEmail] = useState(USER.email)
-  const save = () => { setEditing(false); toast('Profile saved') }
+  const [name, setName] = useState(initial.name)
+  const [email, setEmail] = useState(initial.email)
+
+  const save = () => {
+    const trimmedName = name.trim() || USER.name
+    const profile = {
+      name: trimmedName,
+      email: email.trim(),
+      first: trimmedName.split(' ')[0] || USER.first,
+    }
+    localStorage.setItem('profile', JSON.stringify(profile))
+    setName(trimmedName)
+    setEditing(false)
+    toast('Profile saved')
+  }
+
   return (
     <div className="p-6 flex flex-col items-center">
       <span className="grid place-items-center w-36 h-36 rounded-full bg-gray-500 text-white overflow-hidden">

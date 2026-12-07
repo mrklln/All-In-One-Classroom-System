@@ -4,7 +4,7 @@ import StatusPill from '../components/StatusPill'
 import ConfirmDialog from '../components/ConfirmDialog'
 import { C } from '../theme'
 
-export default function ActivityDetail({ activity: a, submission, go, onRemove }) {
+export default function ActivityDetail({ subject, activity: a, submission, go, onRemove }) {
   const [confirming, setConfirming] = useState(false)
   return (
     <div className="p-4 space-y-4">
@@ -14,7 +14,7 @@ export default function ActivityDetail({ activity: a, submission, go, onRemove }
         </span>
         <div>
           <h2 className="text-xl font-extrabold" style={{ color: C.dark }}>{a.title}</h2>
-          <p className="text-sm text-gray-500">ITEC 85 - Information Assurance and Security 1</p>
+          <p className="text-sm text-gray-500">{subject.code} - {subject.name}</p>
         </div>
       </div>
 

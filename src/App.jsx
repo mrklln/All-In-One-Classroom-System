@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Header from './components/Header'
 import BottomNav from './components/BottomNav'
 import Drawer from './components/Drawer'
@@ -16,44 +16,87 @@ import ActivityDetail from './components/ActivityDetail'
 import SubmitWork from './components/SubmitWork'
 import Confirmation from './components/Confirmation'
 import Settings from './components/Settings'
-import { SUBJECTS, ACTIVITIES, TITLES } from './data'
+import { ACTIVITIES, TITLES, loadSubjects } from './data'
+
+const FALLBACK_SETTINGS = { notifications: true, reminders: true, sound: true, dark: false }
+
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw ? JSON.parse(raw) : fallback
+  } catch {
+    return fallback
+  }
+}
 
 export default function App() {
-  const [screen, setScreen] = useState(() => localStorage.getItem('screen') || 'login')
-  const [subject, setSubject] = useState(SUBJECTS[0])
+  const [screen, setScreen] = useState(() => {
+    const saved = localStorage.getItem('screen') || 'login'
+    if (saved === 'done') {
+      const submissions = readStorage('submissions', {})
+      const id = Number(localStorage.getItem('activityId'))
+      if (!submissions[id]) return 'detail'
+    }
+    return saved
+  })
+  const [subject, setSubject] = useState(() => {
+    const subjects = loadSubjects()
+    const code = localStorage.getItem('subjectCode')
+    return subjects.find((s) => s.code === code) || subjects[0]
+  })
   const [tab, setTab] = useState('Overview')
-  const [activity, setActivity] = useState(ACTIVITIES[1])
+  const [activity, setActivity] = useState(() => {
+    const id = Number(localStorage.getItem('activityId'))
+    return ACTIVITIES.find((a) => a.id === id) || ACTIVITIES[1]
+  })
   const [from, setFrom] = useState('tasks')
-  const [submissions, setSubmissions] = useState({})
+  const [submissions, setSubmissions] = useState(() => readStorage('submissions', {}))
   const [drawer, setDrawer] = useState(false)
   const [message, setMessage] = useState('')
+  const [settings, setSettings] = useState(() => ({ ...FALLBACK_SETTINGS, ...readStorage('settings', {}) }))
+  const toastTimer = useRef()
 
-  const toast = (m) => { setMessage(m); setTimeout(() => setMessage(''), 1800) }
+  useEffect(() => () => clearTimeout(toastTimer.current), [])
+
+  useEffect(() => {
+    localStorage.setItem('screen', screen)
+    localStorage.setItem('subjectCode', subject.code)
+    localStorage.setItem('activityId', String(activity.id))
+  }, [screen, subject, activity])
+
+  useEffect(() => {
+    localStorage.setItem('submissions', JSON.stringify(submissions))
+  }, [submissions])
+
+  useEffect(() => {
+    localStorage.setItem('settings', JSON.stringify(settings))
+  }, [settings])
+
+  const toast = (m) => {
+    clearTimeout(toastTimer.current)
+    setMessage(m)
+    toastTimer.current = setTimeout(() => setMessage(''), 1800)
+  }
   const go = (s) => { setDrawer(false); setScreen(s) }
   const openSubject = (s) => { setSubject(s); setTab('Overview'); setScreen('subject') }
   const openChat = (s) => { setSubject(s); setScreen('chat') }
   const openActivity = (a, origin) => { setActivity(a); setFrom(origin); setScreen('detail') }
   const submitWork = (data) => { setSubmissions({ ...submissions, [activity.id]: data }); setScreen('done') }
   const removeSubmission = () => {
-    const { [activity.id]: _removed, ...rest } = submissions
+    const rest = { ...submissions }
+    delete rest[activity.id]
     setSubmissions(rest)
     toast('Submission removed')
   }
   const logout = () => { setDrawer(false); setScreen('login'); toast('You have been logged out') }
 
-  const BACK_TO = { subject: 'subjects', chat: 'chats', tasks: 'subject', activities: 'subject', detail: from, submit: 'detail', done: 'detail', settings: 'profile' }
+  const BACK_TO = { subject: 'subjects', chat: 'chats', tasks: 'subject', activities: 'subjects', detail: from, submit: 'detail', done: 'detail', settings: 'profile' }
   const back = screen in BACK_TO
   const onBack = () => go(BACK_TO[screen])
 
-  const [settings, setSettings] = useState({ notifications: true, reminders: true, sound: true, dark: false})
-  
-  useEffect(() => {
-    localStorage.setItem('screen', screen)
-  },[screen])
-
   return (
-    <div className="min-h-screen grid place-items-center bg-gray-300 sm:p-4">
-      <div className={`relative flex flex-col w-full sm:max-w-97.5 h-screen sm:h-200 app-surface sm:rounded-4xl sm:border-4 border-black overflow-hidden ${settings.dark ? 'dark' : ''}`}>
+    <div className="min-h-[100dvh] grid place-items-center bg-gray-300 sm:p-4">
+      <div className={`relative flex flex-col w-full sm:max-w-97.5 h-[100dvh] sm:h-200 app-surface sm:rounded-4xl sm:border-4 border-black overflow-hidden ${settings.dark ? 'dark' : ''}`}>
         {screen === 'login' ? (
           <Login onSuccess={() => setScreen('home')} />
         ) : (
@@ -64,9 +107,9 @@ export default function App() {
               {screen === 'home' && <Home go={go} openSubject={openSubject} />}
               {screen === 'subjects' && <Subjects openSubject={openSubject} />}
               {screen === 'subject' && <Subject subject={subject} tab={tab} setTab={setTab} go={go} toast={toast} />}
-              {screen === 'tasks' && <TaskList openActivity={openActivity} submissions={submissions} />}
-              {screen === 'activities' && <Activities openActivity={openActivity} submissions={submissions} />}
-              {screen === 'detail' && <ActivityDetail activity={activity} submission={submissions[activity.id]} go={go} onRemove={removeSubmission} />}
+              {screen === 'tasks' && <TaskList subject={subject} openActivity={openActivity} submissions={submissions} />}
+              {screen === 'activities' && <Activities subject={subject} openActivity={openActivity} submissions={submissions} />}
+              {screen === 'detail' && <ActivityDetail subject={subject} activity={activity} submission={submissions[activity.id]} go={go} onRemove={removeSubmission} />}
               {screen === 'submit' && <SubmitWork activity={activity} go={go} onSubmit={submitWork} />}
               {screen === 'done' && <Confirmation activity={activity} submission={submissions[activity.id]} go={go} />}
               {screen === 'chats' && <ChatList openChat={openChat} />}

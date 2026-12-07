@@ -5,7 +5,7 @@ export default function Toast({ message }) {
   return (
     <div role="status"
       className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30 rounded-full px-5 py-2 text-sm font-bold text-white shadow-lg"
-      style={{ background: C.dark }}>
+      style={{ background: C.btn }}>
       ✓ {message}
     </div>
   )
